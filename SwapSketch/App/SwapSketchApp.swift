@@ -2,7 +2,7 @@
 //  SwapSketchApp.swift
 //  SwapSketch
 //
-//  Created by rjf on 1/2/26.
+//  Created by rfoggo on 1/2/26.
 //
 
 import SwiftUI
@@ -15,9 +15,6 @@ struct SwapSketchApp: App {
             }
         }
     }
-
-    
-
     
 
     // MARK: - Preview
