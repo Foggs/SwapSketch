@@ -8,17 +8,32 @@
 
 /* Begin PBXBuildFile section */
 		0F6BB3A02F085E2A008C651F /* SwapSketchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F6BB39F2F085E2A008C651F /* SwapSketchApp.swift */; };
-		0F6BB3A22F085E2A008C651F /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F6BB3A12F085E2A008C651F /* ContentView.swift */; };
 		0F6BB3A42F085E2D008C651F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0F6BB3A32F085E2D008C651F /* Assets.xcassets */; };
 		0F6BB3A72F085E2D008C651F /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0F6BB3A62F085E2D008C651F /* Preview Assets.xcassets */; };
+		0F6BB3C82F0975A5008C651F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 0F6BB3C72F0975A5008C651F /* LaunchScreen.storyboard */; };
+		0F6BB3D82F098DF6008C651F /* GameStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F6BB3D72F098DF6008C651F /* GameStatus.swift */; };
+		0FAE2B992F0AF558004EED25 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FAE2B982F0AF558004EED25 /* ContentView.swift */; };
+		0FAE2B9B2F0AF567004EED25 /* ToolType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FAE2B9A2F0AF567004EED25 /* ToolType.swift */; };
+		0FAE2B9D2F0AF576004EED25 /* DrawingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FAE2B9C2F0AF576004EED25 /* DrawingViewModel.swift */; };
+		0FAE2B9F2F0AF591004EED25 /* CanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FAE2B9E2F0AF591004EED25 /* CanvasView.swift */; };
+		0FAE2BA12F0AF59F004EED25 /* ToolbarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FAE2BA02F0AF59F004EED25 /* ToolbarView.swift */; };
+		0FAE2BA42F0AF5D6004EED25 /* Color+Presets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FAE2BA32F0AF5D6004EED25 /* Color+Presets.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		0F6BB39C2F085E2A008C651F /* SwapSketch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SwapSketch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		0F6BB39F2F085E2A008C651F /* SwapSketchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwapSketchApp.swift; sourceTree = "<group>"; };
-		0F6BB3A12F085E2A008C651F /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		0F6BB3A32F085E2D008C651F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		0F6BB3A62F085E2D008C651F /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		0F6BB3C72F0975A5008C651F /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		0F6BB3C92F097655008C651F /* SwapSketch.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SwapSketch.entitlements; sourceTree = "<group>"; };
+		0F6BB3D72F098DF6008C651F /* GameStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameStatus.swift; sourceTree = "<group>"; };
+		0FAE2B982F0AF558004EED25 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		0FAE2B9A2F0AF567004EED25 /* ToolType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolType.swift; sourceTree = "<group>"; };
+		0FAE2B9C2F0AF576004EED25 /* DrawingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrawingViewModel.swift; sourceTree = "<group>"; };
+		0FAE2B9E2F0AF591004EED25 /* CanvasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanvasView.swift; sourceTree = "<group>"; };
+		0FAE2BA02F0AF59F004EED25 /* ToolbarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolbarView.swift; sourceTree = "<group>"; };
+		0FAE2BA32F0AF5D6004EED25 /* Color+Presets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Presets.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -35,6 +50,7 @@
 		0F6BB3932F085E2A008C651F = {
 			isa = PBXGroup;
 			children = (
+				0F6BB3C72F0975A5008C651F /* LaunchScreen.storyboard */,
 				0F6BB39E2F085E2A008C651F /* SwapSketch */,
 				0F6BB39D2F085E2A008C651F /* Products */,
 			);
@@ -51,8 +67,13 @@
 		0F6BB39E2F085E2A008C651F /* SwapSketch */ = {
 			isa = PBXGroup;
 			children = (
-				0F6BB39F2F085E2A008C651F /* SwapSketchApp.swift */,
-				0F6BB3A12F085E2A008C651F /* ContentView.swift */,
+				0F6BB3D02F0977F7008C651F /* Resources */,
+				0F6BB3CF2F0977EC008C651F /* Utilities */,
+				0F6BB3CE2F0977E2008C651F /* ViewModels */,
+				0F6BB3CC2F0977C9008C651F /* Views */,
+				0F6BB3CB2F0977BC008C651F /* Models */,
+				0F6BB3CA2F0977A9008C651F /* App */,
+				0F6BB3C92F097655008C651F /* SwapSketch.entitlements */,
 				0F6BB3A32F085E2D008C651F /* Assets.xcassets */,
 				0F6BB3A52F085E2D008C651F /* Preview Content */,
 			);
@@ -65,6 +86,64 @@
 				0F6BB3A62F085E2D008C651F /* Preview Assets.xcassets */,
 			);
 			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		0F6BB3CA2F0977A9008C651F /* App */ = {
+			isa = PBXGroup;
+			children = (
+				0F6BB39F2F085E2A008C651F /* SwapSketchApp.swift */,
+				0FAE2B982F0AF558004EED25 /* ContentView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		0F6BB3CB2F0977BC008C651F /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				0F6BB3D72F098DF6008C651F /* GameStatus.swift */,
+				0FAE2B9A2F0AF567004EED25 /* ToolType.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		0F6BB3CC2F0977C9008C651F /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				0FAE2B9E2F0AF591004EED25 /* CanvasView.swift */,
+				0FAE2BA02F0AF59F004EED25 /* ToolbarView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		0F6BB3CE2F0977E2008C651F /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				0FAE2B9C2F0AF576004EED25 /* DrawingViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		0F6BB3CF2F0977EC008C651F /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				0FAE2BA22F0AF5AF004EED25 /* Extensions */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		0F6BB3D02F0977F7008C651F /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		0FAE2BA22F0AF5AF004EED25 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				0FAE2BA32F0AF5D6004EED25 /* Color+Presets.swift */,
+			);
+			path = Extensions;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -125,6 +204,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0F6BB3C82F0975A5008C651F /* LaunchScreen.storyboard in Resources */,
 				0F6BB3A72F085E2D008C651F /* Preview Assets.xcassets in Resources */,
 				0F6BB3A42F085E2D008C651F /* Assets.xcassets in Resources */,
 			);
@@ -137,7 +217,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0F6BB3A22F085E2A008C651F /* ContentView.swift in Sources */,
+				0FAE2BA42F0AF5D6004EED25 /* Color+Presets.swift in Sources */,
+				0F6BB3D82F098DF6008C651F /* GameStatus.swift in Sources */,
+				0FAE2B992F0AF558004EED25 /* ContentView.swift in Sources */,
+				0FAE2BA12F0AF59F004EED25 /* ToolbarView.swift in Sources */,
+				0FAE2B9F2F0AF591004EED25 /* CanvasView.swift in Sources */,
+				0FAE2B9B2F0AF567004EED25 /* ToolType.swift in Sources */,
+				0FAE2B9D2F0AF576004EED25 /* DrawingViewModel.swift in Sources */,
 				0F6BB3A02F085E2A008C651F /* SwapSketchApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -269,11 +355,15 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = SwapSketch/SwapSketch.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"SwapSketch/Preview Content\"";
+				DEVELOPMENT_TEAM = 35M2Z49HY4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Swap Sketch";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.kids-games";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -297,11 +387,15 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = SwapSketch/SwapSketch.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"SwapSketch/Preview Content\"";
+				DEVELOPMENT_TEAM = 35M2Z49HY4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Swap Sketch";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.kids-games";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
