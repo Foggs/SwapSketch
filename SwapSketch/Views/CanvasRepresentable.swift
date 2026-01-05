@@ -38,11 +38,20 @@ struct CanvasRepresentable: UIViewRepresentable {
     
     /// Updates the canvas when SwiftUI state changes
     func updateUIView(_ canvas: PKCanvasView, context: Context) {
-        // Update canvas drawing if it changed
+        // 1. Sync the drawing only if it's different.
+        // This handles programmatic changes (Clear/Load) safely.
         if canvas.drawing != viewModel.drawing {
             canvas.drawing = viewModel.drawing
         }
+        
+        // 2. Tool Picker Setup (Best Practice)
+        if let window = canvas.window, let toolPicker = PKToolPicker.shared(for: window) {
+            toolPicker.addObserver(canvas)
+            toolPicker.setVisible(true, forFirstResponder: canvas)
+            canvas.becomeFirstResponder()
+        }
     }
+    
     
     /// Creates the Coordinator to handle PKCanvasViewDelegate
     func makeCoordinator() -> Coordinator {
@@ -61,8 +70,11 @@ struct CanvasRepresentable: UIViewRepresentable {
         
         /// Called whenever the drawing changes
         func canvasViewDrawingDidChange(_ canvasView: PKCanvasView) {
-            // Update ViewModel with new drawing
-            viewModel.drawingChanged(canvasView.drawing)
+            // Ensure we don't trigger a redundant SwiftUI update if the
+            // ViewModel already has this drawing.
+            if viewModel.drawing != canvasView.drawing {
+                viewModel.drawing = canvasView.drawing
+            }
         }
     }
 }
