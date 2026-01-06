@@ -8,11 +8,12 @@
 import SwiftUI
 
 /// The main drawing canvas view
+@MainActor
 struct CanvasView: View {
     // MARK: - Properties
         
     /// The view model - observed, not owned
-    @ObservedObject var viewModel: DrawingViewModel
+    @Bindable var viewModel: DrawingViewModel
         
     // MARK: - Body
     var body: some View {

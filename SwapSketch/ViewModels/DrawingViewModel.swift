@@ -6,30 +6,32 @@
 //
 
 import SwiftUI
-import Combine
 import PencilKit
+import Observation
 
 /// ViewModel that manages the drawing state and logic
-class DrawingViewModel: ObservableObject {
-    // MARK: - Published Properties
+@MainActor
+@Observable
+class DrawingViewModel {
+    // MARK: - State Properties
         
     /// The current drawing tool selected by the user
-    @Published var currentTool: ToolType = .pen
+    var currentTool: ToolType = .pen
         
     /// The current color for drawing
-    @Published var currentColor: Color = .black
+    var currentColor: Color = .black
         
     /// The PencilKit drawing data
-    @Published var drawing = PKDrawing()
+    var drawing = PKDrawing()
         
     /// Whether undo is available
-    @Published var canUndo: Bool = false
+    var canUndo: Bool = false
     
         
     // MARK: - Private Properties
     
     /// Reference to the PKCanvasView (will be set from the view)
-    private var canvasView: PKCanvasView?
+    private weak var canvasView: PKCanvasView?
         
     // MARK: - Initialization
     // TODO: Lesson 3 - Add PencilKit integration
@@ -70,6 +72,7 @@ class DrawingViewModel: ObservableObject {
             drawing = newDrawing
             updateUndoState()
         }
+    
         
         // MARK: - Private Methods
         

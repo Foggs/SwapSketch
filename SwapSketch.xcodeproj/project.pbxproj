@@ -19,6 +19,7 @@
 		0FAE2BA42F0AF5D6004EED25 /* Color+Presets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FAE2BA32F0AF5D6004EED25 /* Color+Presets.swift */; };
 		0FAE2BAB2F0B0962004EED25 /* ColorPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FAE2BAA2F0B0962004EED25 /* ColorPickerView.swift */; };
 		0FAE2BAF2F0B3234004EED25 /* CanvasRepresentable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FAE2BAE2F0B3234004EED25 /* CanvasRepresentable.swift */; };
+		0FAE2BB12F0B5100004EED25 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FAE2BB02F0B5100004EED25 /* Theme.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -36,6 +37,7 @@
 		0FAE2BA32F0AF5D6004EED25 /* Color+Presets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Presets.swift"; sourceTree = "<group>"; };
 		0FAE2BAA2F0B0962004EED25 /* ColorPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorPickerView.swift; sourceTree = "<group>"; };
 		0FAE2BAE2F0B3234004EED25 /* CanvasRepresentable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanvasRepresentable.swift; sourceTree = "<group>"; };
+		0FAE2BB02F0B5100004EED25 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -129,6 +131,7 @@
 		0F6BB3CF2F0977EC008C651F /* Utilities */ = {
 			isa = PBXGroup;
 			children = (
+				0FAE2BB02F0B5100004EED25 /* Theme.swift */,
 				0FAE2BA22F0AF5AF004EED25 /* Extensions */,
 			);
 			path = Utilities;
@@ -221,6 +224,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				0FAE2BA42F0AF5D6004EED25 /* Color+Presets.swift in Sources */,
+				0FAE2BB12F0B5100004EED25 /* Theme.swift in Sources */,
 				0FAE2BAF2F0B3234004EED25 /* CanvasRepresentable.swift in Sources */,
 				0FAE2B992F0AF558004EED25 /* ContentView.swift in Sources */,
 				0FAE2BA12F0AF59F004EED25 /* ToolbarView.swift in Sources */,
@@ -378,6 +382,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
+				NEW_SETTING = "";
 				PRODUCT_BUNDLE_IDENTIFIER = com.oggo.SwapSketch;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -410,6 +415,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
+				NEW_SETTING = "";
 				PRODUCT_BUNDLE_IDENTIFIER = com.oggo.SwapSketch;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;

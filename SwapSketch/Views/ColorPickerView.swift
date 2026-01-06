@@ -7,17 +7,19 @@
 
 import SwiftUI
 
+@MainActor
 struct ColorPickerView: View {
     /// The view model - observed, not owned
-    @ObservedObject var viewModel: DrawingViewModel
+    @Bindable var viewModel: DrawingViewModel
 
     var body: some View {
-        HStack(spacing: 8) {
-            ForEach(Color.drawingPresets, id: \.self) { color in
+        HStack(spacing: Theme.spacingXs) {
+            ForEach(ColorPreset.drawingPresets) { preset in
                 ColorButton(
-                    color: color,
-                    isSelected: viewModel.currentColor == color,
-                    action: { viewModel.selectColor(color) }
+                    color: preset.color,
+                    label: preset.name,
+                    isSelected: viewModel.currentColor == preset.color,
+                    action: { viewModel.selectColor(preset.color) }
                 )
             }
         }
@@ -27,6 +29,7 @@ struct ColorPickerView: View {
 /// Button for selecting a color
 private struct ColorButton: View {
     let color: Color
+    let label: String
     let isSelected: Bool
     let action: () -> Void
 
@@ -49,11 +52,13 @@ private struct ColorButton: View {
             }
             .frame(width: 45, height: 45)
         }
+        .accessibilityLabel(label)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
 
 #Preview {
     ColorPickerView(viewModel: DrawingViewModel())
-        .padding()
+        .padding(Theme.padding)
         .background(Color(.systemGray6))
 }

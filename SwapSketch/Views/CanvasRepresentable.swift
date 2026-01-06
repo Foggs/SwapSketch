@@ -9,12 +9,13 @@ import SwiftUI
 import PencilKit
 
 /// SwiftUI wrapper for PKCanvasView
+@MainActor
 struct CanvasRepresentable: UIViewRepresentable {
     
     // MARK: - Properties
     
     /// The ViewModel that manages drawing state
-    @ObservedObject var viewModel: DrawingViewModel
+    @Bindable var viewModel: DrawingViewModel
     
     // MARK: - UIViewRepresentable Methods
     
@@ -38,20 +39,13 @@ struct CanvasRepresentable: UIViewRepresentable {
     
     /// Updates the canvas when SwiftUI state changes
     func updateUIView(_ canvas: PKCanvasView, context: Context) {
-        // 1. Sync the drawing only if it's different.
-        // This handles programmatic changes (Clear/Load) safely.
+        // Update canvas drawing if it changed
         if canvas.drawing != viewModel.drawing {
+            context.coordinator.isUpdatingFromSwiftUI = true
             canvas.drawing = viewModel.drawing
-        }
-        
-        // 2. Tool Picker Setup (Best Practice)
-        if let window = canvas.window, let toolPicker = PKToolPicker.shared(for: window) {
-            toolPicker.addObserver(canvas)
-            toolPicker.setVisible(true, forFirstResponder: canvas)
-            canvas.becomeFirstResponder()
+            context.coordinator.isUpdatingFromSwiftUI = false
         }
     }
-    
     
     /// Creates the Coordinator to handle PKCanvasViewDelegate
     func makeCoordinator() -> Coordinator {
@@ -63,17 +57,20 @@ struct CanvasRepresentable: UIViewRepresentable {
     /// Coordinator handles delegate callbacks from PKCanvasView
     class Coordinator: NSObject, PKCanvasViewDelegate {
         let viewModel: DrawingViewModel
+        var isUpdatingFromSwiftUI = false
         
         init(viewModel: DrawingViewModel) {
             self.viewModel = viewModel
         }
         
         /// Called whenever the drawing changes
-        func canvasViewDrawingDidChange(_ canvasView: PKCanvasView) {
-            // Ensure we don't trigger a redundant SwiftUI update if the
-            // ViewModel already has this drawing.
-            if viewModel.drawing != canvasView.drawing {
-                viewModel.drawing = canvasView.drawing
+        nonisolated func canvasViewDrawingDidChange(_ canvasView: PKCanvasView) {
+            Task { @MainActor in
+                guard !isUpdatingFromSwiftUI else { return }
+                
+                // Update ViewModel with new drawing
+                await Task.yield()
+                viewModel.drawingChanged(canvasView.drawing)
             }
         }
     }
@@ -81,6 +78,5 @@ struct CanvasRepresentable: UIViewRepresentable {
 
 #Preview {
     CanvasRepresentable(viewModel: DrawingViewModel())
-            .padding()
-    }
-
+        .padding(Theme.padding)
+}
