@@ -33,4 +33,4 @@
 - **Warning:** Analytics/crash SDKs must document data minimization and opt-in requirements if applicable.
 
 ## Build Commands
-- To verify the project: `xcodebuild -scheme YourSchemeName -destination 'platform=iOS Simulator,name=iPhone 15' build`
+- To verify the project: `xcodebuild -scheme SwapSketch -destination 'platform=iOS Simulator,name=iPhone 15' build`
